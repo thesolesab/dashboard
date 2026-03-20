@@ -24,6 +24,7 @@ export default function Table({ data }) {
     };
 
     const getDiff = (today, yesterday) => {
+        if (yesterday === 0) return 0;
         const diff = ((today - yesterday) / yesterday) * 100;
         return diff.toFixed(0);
     };

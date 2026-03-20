@@ -1,16 +1,103 @@
-# React + Vite
+# Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Интерактивная панель управления для мониторинга финансовых показателей ресторана или кафе.
 
-Currently, two official plugins are available:
+## 📊 Функционал
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Отображение ключевых метрик**: Выручка, наличные, безналичный расчет, кредитные карты, средний чек, средний гость и др.
+- **Сравнение с предыдущими периодами**: Текущий день vs вчера, текущий день vs этот день недели.
+- **Визуализация данных**: Интерактивные графики для каждого показателя.
+- **Автоматическое обновление**: Данные обновляются каждые 10 секунд.
 
-## React Compiler
+## 🚀 Запуск проекта
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Предварительные требования
 
-## Expanding the ESLint configuration
+- Node.js (версия 16 или выше)
+- npm или yarn
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Установка зависимостей
+
+```bash
+npm install
+```
+
+### Запуск в режиме разработки
+
+```bash
+npm run dev
+```
+
+Приложение будет доступно по адресу `http://localhost:5173`
+
+### Сборка для продакшена
+
+```bash
+npm run build
+```
+
+### Предпросмотр сборки
+
+```bash
+npm run preview
+```
+
+## 📁 Структура проекта
+
+```
+dashboard/
+├── public/                 # Статические файлы
+├── src/
+│   ├── components/         # React компоненты
+│   │   ├── Chart.jsx       # Компонент графика
+│   │   ├── Table.jsx       # Компонент таблицы
+│   │   └── table.css       # Стили таблицы
+│   ├── api.js              # API функции
+│   ├── data.js             # Мок-данные
+│   ├── App.jsx             # Главный компонент
+│   ├── main.jsx            # Точка входа
+│   └── index.css           # Глобальные стили
+├── package.json            # Зависимости и скрипты
+├── vite.config.js          # Конфигурация Vite
+└── eslint.config.js        # Конфигурация ESLint
+```
+
+## 🛠️ Технологический стек
+
+- **Frontend**: React 19
+- **Build tool**: Vite
+- **Charts**: Chart.js + react-chartjs-2
+- **Linting**: ESLint
+- **Styling**: CSS Modules
+
+## 📈 Метрики
+
+Приложение отслеживает следующие показатели:
+
+- **Выручка** - общая сумма продаж
+- **Наличные** - оплата наличными
+- **Безналичный расчет** - оплата картой
+- **Кредитные карты** - оплата кредитными картами
+- **Средний чек** - средняя сумма одного чека
+- **Средний гость** - средняя сумма на одного гостя
+- **Удаления из чека** - суммы удаленных позиций
+- **Количество чеков** - число оформленных чеков
+- **Количество гостей** - число обслуженных гостей
+
+## 🔧 Разработка
+
+### Добавление новых метрик
+
+1. Добавьте данные в `src/data.js`
+2. Обновите компонент `Table.jsx` если нужно
+3. Проверьте отображение в браузере
+
+### Кастомизация стилей
+
+Стили находятся в:
+- `src/index.css` - глобальные стили
+- `src/components/table.css` - стили таблицы
+
+## 📝 Лицензия
+
+Этот проект является приватным.
